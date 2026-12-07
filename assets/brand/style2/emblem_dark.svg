@@ -1,0 +1,42 @@
+<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+  <defs><path id="top" d="M52 168 A108 108 0 0 1 268 168"/></defs>
+  <circle cx="160" cy="160" r="156" fill="#1E2A22"/>
+  <path d="M40 206 A126 126 0 1 1 280 206" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <text font-family="Pretendard" font-weight="800" font-size="25" letter-spacing="7" fill="#fff"><textPath href="#top" startOffset="50%" text-anchor="middle">BANJJAK SAMCHON</textPath></text>
+
+  <!-- 몸 (티셔츠) -->
+  <path d="M66 254 Q66 202 116 186 L204 186 Q254 202 254 254 Z" fill="#2E3B33" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M144 186 L160 206 L176 186" fill="#fff" stroke="#1E2A22" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- 팔짱: 아래팔 두 개가 X로 엇갈림 -->
+  <rect x="102" y="204" width="116" height="25" rx="12.5" fill="#DCE5DE" stroke="#1E2A22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="rotate(13 160 216)"/>
+  <circle cx="114" cy="232" r="12" fill="#DCE5DE" stroke="#1E2A22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="102" y="226" width="116" height="25" rx="12.5" fill="#fff" stroke="#1E2A22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-13 160 238)"/>
+  <circle cx="206" cy="226" r="12.5" fill="#fff" stroke="#1E2A22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M200 220 q5 2 6 7 M198 228 q5 2 6 7" fill="none" stroke="#1E2A22" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- 반팔 소매가 팔 끝을 덮음 -->
+  <path d="M70 252 Q68 214 96 200 L112 206 Q112 236 104 252 Z" fill="#2E3B33" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M250 252 Q252 214 224 200 L208 206 Q208 236 216 252 Z" fill="#2E3B33" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M132.0 193.0 L133.7 198.3 L139.0 200.0 L133.7 201.7 L132.0 207.0 L130.3 201.7 L125.0 200.0 L130.3 198.3 Z" fill="#35AF2F"/>
+
+  <!-- 목 + 머리 -->
+  <rect x="147" y="160" width="26" height="30" rx="9" fill="#fff" stroke="#1E2A22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="124" cy="136" rx="9" ry="12" fill="#fff" stroke="#1E2A22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="196" cy="136" rx="9" ry="12" fill="#fff" stroke="#1E2A22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="160" cy="132" rx="38" ry="40" fill="#fff" stroke="#1E2A22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M123 116 Q120 140 128 150 L132 116 Z" fill="#1E2A22"/><path d="M197 116 Q200 140 192 150 L188 116 Z" fill="#1E2A22"/>
+  <!-- 모자 (살짝 비스듬, 챙은 오른쪽) -->
+  <g transform="rotate(-6 160 104)">
+    <path d="M120 112 Q118 74 160 72 Q202 74 200 112 Z" fill="#1E2A22" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M194 108 Q228 102 240 116 Q218 124 190 118 Z" fill="#1E2A22" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="158" cy="92" r="12" fill="#fff"/><path d="M158.0 83.0 L160.2 89.8 L167.0 92.0 L160.2 94.2 L158.0 101.0 L155.8 94.2 L149.0 92.0 L155.8 89.8 Z" fill="#35AF2F"/>
+  </g>
+  <!-- 얼굴: 자신 있는 미소 -->
+  <path d="M140 124 Q147 119 154 122" fill="none" stroke="#1E2A22" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M168 121 Q175 117 182 122" fill="none" stroke="#1E2A22" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="148" cy="134" rx="4" ry="5" fill="#1E2A22"/><ellipse cx="175" cy="133" rx="4" ry="5" fill="#1E2A22"/>
+  <path d="M163 138 Q168 148 161 150" fill="none" stroke="#1E2A22" stroke-width="3" stroke-linecap="round"/>
+  <path d="M144 156 Q162 170 180 154 Q162 162 144 156 Z" fill="#fff" stroke="#1E2A22" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- 아래 글자 -->
+  <text x="160" y="290" text-anchor="middle" font-family="Jua" font-size="44" letter-spacing="-1" stroke="#fff" stroke-width="2" paint-order="stroke"><tspan fill="#35AF2F">반짝</tspan><tspan fill="#fff">이네 삼촌</tspan></text>
+  <path d="M44.0 241.0 L46.2 247.8 L53.0 250.0 L46.2 252.2 L44.0 259.0 L41.8 252.2 L35.0 250.0 L41.8 247.8 Z" fill="#35AF2F"/><path d="M278.0 241.0 L280.2 247.8 L287.0 250.0 L280.2 252.2 L278.0 259.0 L275.8 252.2 L269.0 250.0 L275.8 247.8 Z" fill="#35AF2F"/>
+</svg>

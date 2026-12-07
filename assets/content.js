@@ -218,6 +218,31 @@ window.SITE_CONTENT = {
     }
   },
 
+  lp_movein: {
+    kwTemplate: '‘{kw}’ 찾고 계셨나요?',
+    hero: {
+      eyebrow: '서울 · 수도권 입주청소',
+      title: '입주 전 청소,\n1분 견적으로 시작하세요.',
+      lead: '분진, 묵은 때, 곰팡이와 물때까지. 공간 상태를 먼저 확인하고 그에 맞게 청소합니다.',
+      startLabel: '어떤 청소가 필요하세요?',
+      image: ''
+    },
+    trust: [
+      { title: '추가 요금 사전 안내', desc: '작업 전에 먼저 말씀드리고, 동의 없이 추가하지 않습니다' },
+      { title: '작업 후 함께 검수', desc: '구역별 결과를 같이 확인하고 마무리합니다' },
+      { title: '문의만으로 예약 확정 안 됨', desc: '견적과 일정을 확인한 뒤 결정하시면 됩니다' }
+    ],
+    price: { text: '', note: '정확한 금액은 평수·오염도에 따라 달라집니다. 1분 견적으로 확인하세요.' },
+    heads: {
+      concerns: { title: '이런 상태라면\n청소가 필요합니다.' },
+      work: { title: '실제 작업 전후' },
+      process: { title: '신청부터 검수까지' },
+      extra: { title: '추가 요금,\n미리 알려드립니다.' },
+      faq: { title: '자주 묻는 질문' }
+    },
+    cta: { title: '우리 집 입주청소,\n지금 1분 견적 받아보세요.', lead: '문의만으로 예약이 확정되지 않습니다. 부담 없이 견적부터 받아보세요.' }
+  },
+
   appliance: {
     hero: {
       eyebrow: 'APPLIANCE CARE',

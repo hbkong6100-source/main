@@ -100,6 +100,7 @@ const R = {
     $$('.chip', el).forEach(b => b.addEventListener('click', () => { $$('.chip', el).forEach(o => o.setAttribute('aria-selected', String(o === b))); $$('.case', el).forEach(f => { f.hidden = !!b.dataset.cat && f.dataset.cat !== b.dataset.cat; }); }));
   },
   services(el, list) { el.innerHTML = list.map(x => `<article class="svc" data-rv>${photo(x.image, x.title + ' 사진')}<div class="svc-b"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><div class="tags">${(x.tags || []).map(t => `<span>#${esc(t)}</span>`).join('')}</div>${/^[a-z]+\.html$/.test(x.link || '') ? `<a class="more" href="${esc(x.link)}">자세히 보기 →</a>` : `<a class="more" href="#" data-quote>견적 문의 →</a>`}</div></article>`).join(''); },
+  lptrust(el, list) { el.innerHTML = list.map(x => `<div data-rv><b>${esc(x.title)}</b><small>${esc(x.desc)}</small></div>`).join(''); },
   faq(el, list) { el.innerHTML = list.map(x => `<details data-rv><summary>${esc(x.q)}<i aria-hidden="true"></i></summary><div class="a">${esc(x.a)}</div></details>`).join(''); }
 };
 function bindLists() { $$('[data-r]').forEach(el => { const [fn, path] = el.dataset.r.split(':'); const v = get(C, path); if (v && R[fn]) R[fn](el, v); }); }
@@ -225,6 +226,21 @@ function motion() {
   $$('[data-rv]').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
 }
 
+/* ── 광고 랜딩페이지 전용: 검색 키워드 표시, 가격 표시, 떠오르는 신청 바 ── */
+function landing() {
+  const kwEl = $('[data-kw]');
+  if (kwEl) {
+    const q = new URLSearchParams(location.search);
+    let kw = q.get('kw') || q.get('n_keyword') || q.get('utm_term') || '';
+    kw = kw.replace(/[^0-9A-Za-z가-힣 ·]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    const tpl = String(get(C, kwEl.dataset.kw) || '');
+    if (kw && tpl.includes('{kw}')) { kwEl.textContent = tpl.replace('{kw}', kw); kwEl.hidden = false; } else kwEl.hidden = true;
+  }
+  $$('[data-price]').forEach(el => { const t = String(get(C, el.dataset.price) || '').trim(); const box = el.closest('[data-price-box]') || el; if (t) { el.textContent = t; box.hidden = false; } else box.hidden = true; });
+  const bar = $('.lpbar'), hero = $('.lp-hero');
+  if (bar && hero) { const f = () => bar.classList.toggle('show', hero.getBoundingClientRect().bottom < 0 || innerWidth <= 760); f(); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); }
+}
+
 /* ── 시작: 게시된 내용 불러오기 (관리자 페이지에서 수정한 내용) ── */
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 function merge(def, over) { if (!isObj(def) || !isObj(over)) return over === undefined ? def : over; const o = Object.assign({}, def); Object.keys(over).forEach(k => { o[k] = merge(def[k], over[k]); }); return o; }
@@ -232,6 +248,7 @@ function start(content) {
   C = isObj(content) ? merge(DEFAULTS, content) : DEFAULTS;
   bindText(); bindLists(); bindSite();
   quoteApi = Quote(get(C, 'quote.' + (document.body.dataset.qkey || document.body.dataset.page)));
+  landing();
   motion();
   document.documentElement.classList.add('ready');
 }

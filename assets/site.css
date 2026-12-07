@@ -372,3 +372,13 @@ p{text-wrap:pretty}
   .lp-hero .photo:has(.ph){display:none}
   .lp-start .sub{flex-direction:column;align-items:flex-start;gap:6px}
 }
+
+/* ===== 실적 숫자 (누적 작업건수) ===== */
+.stats-sec{padding:clamp(56px,8vw,100px) 0;background:var(--soft)}
+.stats{display:flex;justify-content:center;gap:clamp(36px,8vw,120px);flex-wrap:wrap}
+.stat{text-align:center;min-width:200px}
+.stat svg{width:clamp(104px,11vw,136px);height:auto;display:block;margin:0 auto 6px}
+.stat .num{font-size:clamp(46px,6.4vw,80px);font-weight:800;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat .num small{font-size:.42em;font-weight:800;margin-left:4px}
+.stat .lab{color:var(--muted);font-size:clamp(15px,1.4vw,18px);margin-top:12px}
+.biz-page .stats-sec{background:#fff}

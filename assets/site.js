@@ -75,6 +75,11 @@ function bindSite() {
     fb.innerHTML = (line1.length || line2.length) ? [line1, line2].filter(l => l.length).map(l => `<p>${l.join(sep)}</p>`).join('') : '<p>사업자 정보 등록 예정</p>';
   }
 }
+const STAT_ICONS = {
+  bucket: '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2faf1"/><stop offset="1" stop-color="#c9e6c6"/></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc544"/><stop offset="1" stop-color="#176B35"/></linearGradient></defs><ellipse cx="60" cy="104" rx="38" ry="6" fill="#0e2f1c" opacity=".08"/><path d="M34 50h52l-6 46a8 8 0 0 1-8 7H48a8 8 0 0 1-8-7z" fill="url(#sb)" stroke="#7fbf7b" stroke-width="2.5"/><path d="M38 62h44" stroke="#7fbf7b" stroke-width="2" opacity=".6"/><path d="M36 50c0-18 48-18 48 0" fill="none" stroke="url(#sg)" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="47" r="9" fill="#fff" stroke="#b9d8b6" stroke-width="2"/><circle cx="58" cy="42" r="11" fill="#fff" stroke="#b9d8b6" stroke-width="2"/><circle cx="72" cy="46" r="9" fill="#fff" stroke="#b9d8b6" stroke-width="2"/><rect x="54" y="76" width="40" height="12" rx="4" fill="url(#sg)"/><path d="M58 88v8M64 88v8M70 88v8M76 88v8M82 88v8M88 88v8" stroke="#cfe0cf" stroke-width="3" stroke-linecap="round"/><path d="M96 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#35AF2F"/><path d="M22 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#35AF2F" opacity=".7"/></svg>',
+  building: '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc544"/><stop offset="1" stop-color="#176B35"/></linearGradient></defs><ellipse cx="60" cy="104" rx="38" ry="6" fill="#0e2f1c" opacity=".08"/><rect x="30" y="30" width="40" height="72" rx="6" fill="#fff" stroke="#d3ddd3"/><rect x="66" y="52" width="26" height="50" rx="5" fill="url(#bg2)"/><g fill="#cfe0cf"><rect x="38" y="40" width="9" height="9" rx="2"/><rect x="53" y="40" width="9" height="9" rx="2"/><rect x="38" y="56" width="9" height="9" rx="2"/><rect x="53" y="56" width="9" height="9" rx="2"/><rect x="38" y="72" width="9" height="9" rx="2"/><rect x="53" y="72" width="9" height="9" rx="2"/></g><path d="M98 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#35AF2F"/></svg>',
+  heart: '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc544"/><stop offset="1" stop-color="#176B35"/></linearGradient></defs><ellipse cx="60" cy="104" rx="34" ry="6" fill="#0e2f1c" opacity=".08"/><path d="M60 94S26 72 26 48a17 17 0 0 1 34-6 17 17 0 0 1 34 6c0 24-34 46-34 46z" fill="url(#hg)"/><path d="M44 46a8 8 0 0 1 8-8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/><path d="M98 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#35AF2F"/></svg>'
+};
 const R = {
   services(el, list) { el.innerHTML = list.map(x => `<a class="choice" href="${esc(x.href)}" data-rv>${photo(x.image, x.title + ' 대표 사진')}<div class="body"><div class="no">${esc(x.no)} — ${esc(x.en)}</div><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p></div><span class="go" aria-hidden="true">↗</span></a>`).join(''); },
   concerns(el, list) { el.innerHTML = list.map((x, i) => `<div class="concern" data-rv><div class="n">0${i + 1}</div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p></div>`).join(''); },
@@ -101,6 +106,19 @@ const R = {
   },
   services(el, list) { el.innerHTML = list.map(x => `<article class="svc" data-rv>${photo(x.image, x.title + ' 사진')}<div class="svc-b"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><div class="tags">${(x.tags || []).map(t => `<span>#${esc(t)}</span>`).join('')}</div>${/^[a-z]+\.html$/.test(x.link || '') ? `<a class="more" href="${esc(x.link)}">자세히 보기 →</a>` : `<a class="more" href="#" data-quote>견적 문의 →</a>`}</div></article>`).join(''); },
   lptrust(el, list) { el.innerHTML = list.map(x => `<div data-rv><b>${esc(x.title)}</b><small>${esc(x.desc)}</small></div>`).join(''); },
+  stats(el, list) {
+    const items = (list || []).filter(x => /^[0-9][0-9,.]*$/.test(String(x.value || '').trim()));
+    const sec = el.closest('[data-stats-sec]') || el;
+    if (!items.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    el.innerHTML = items.map(x => { const n = Number(String(x.value).replace(/,/g, '')); return `<div class="stat" data-rv>${STAT_ICONS[x.icon] || STAT_ICONS.bucket}<div class="num"><span data-to="${n}">${n.toLocaleString('ko-KR')}</span><small>${esc(x.suffix || '')}</small></div><div class="lab">${esc(x.label || '')}</div></div>`; }).join('');
+    const nums = $$('[data-to]', el);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    nums.forEach(sp => { sp.textContent = '0'; });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const sp = e.target, to = Number(sp.dataset.to), t0 = performance.now(), D = 1600;
+      const step = t => { const k = Math.min(1, (t - t0) / D), v = Math.round(to * (1 - Math.pow(1 - k, 3))); sp.textContent = v.toLocaleString('ko-KR'); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }), { threshold: .4 });
+    nums.forEach(sp => io.observe(sp));
+  },
   faq(el, list) { el.innerHTML = list.map(x => `<details data-rv><summary>${esc(x.q)}<i aria-hidden="true"></i></summary><div class="a">${esc(x.a)}</div></details>`).join(''); }
 };
 function bindLists() { $$('[data-r]').forEach(el => { const [fn, path] = el.dataset.r.split(':'); const v = get(C, path); if (v && R[fn]) R[fn](el, v); }); }

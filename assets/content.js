@@ -16,6 +16,10 @@ window.SITE_CONTENT = {
     phone: '',
     business: { name: '', owner: '', regNo: '', address: '', email: '' }
   },
+  // 실적 숫자: 실제 숫자만 입력하세요. value를 비워두면 해당 항목(모두 비면 구역 전체)이 숨겨집니다.
+  stats: [
+    { icon: 'bucket', value: '', suffix: '+', label: '누적 작업건수' }
+  ],
   banner: { enabled: false, text: '', link: '' },
 
   home: {

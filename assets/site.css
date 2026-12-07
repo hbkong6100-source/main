@@ -382,3 +382,17 @@ p{text-wrap:pretty}
 .stat .num small{font-size:.42em;font-weight:800;margin-left:4px}
 .stat .lab{color:var(--muted);font-size:clamp(15px,1.4vw,18px);margin-top:12px}
 .biz-page .stats-sec{background:#fff}
+
+.ft .copy{display:block;margin-top:14px;font-size:12px;color:#9aa49c}
+.ft .links a.pp{font-weight:700;color:var(--ink)}
+/* 개인정보 처리방침 */
+.policy{max-width:860px;margin:0 auto;padding:clamp(48px,7vw,96px) 0 80px}
+.policy h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;margin:0 0 8px}
+.policy .meta{color:var(--muted);font-size:14px;margin:0 0 36px}
+.policy h2{font-size:20px;letter-spacing:-.02em;margin:40px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+.policy p,.policy li{color:var(--sub);font-size:15px;line-height:1.85}
+.policy ul{padding-left:20px;margin:8px 0}
+.policy table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.policy th,.policy td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.policy th{background:var(--soft);font-weight:700;width:30%}
+.policy .box{background:var(--soft);border-radius:12px;padding:16px 18px}

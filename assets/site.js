@@ -33,7 +33,41 @@ const touch = (() => {
   }
   return t;
 })();
-function track(name, params) { try { if (typeof gtag === 'function') gtag('event', name, Object.assign({ page_category: document.body.dataset.page || '' }, params || {})); } catch (e) {} }
+const IS_PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
+function track(name, params) {
+  if (IS_PREVIEW) return;
+  const p = Object.assign({ page_category: document.body.dataset.page || '' }, params || {});
+  const T = (typeof C !== 'undefined' && C && C.tracking) || {};
+  const contact = name === 'kakao_click' || name === 'phone_click';
+  try { if (typeof gtag === 'function') gtag('event', name, p); } catch (e) {}
+  try { if (typeof gtag === 'function' && T.googleAds) { const lbl = name === 'generate_lead' ? T.googleAdsLeadLabel : contact ? T.googleAdsContactLabel : ''; if (lbl) gtag('event', 'conversion', { send_to: T.googleAds + '/' + lbl }); } } catch (e) {}
+  try { if (typeof fbq === 'function') { if (name === 'generate_lead') fbq('track', 'Lead', { content_category: p.service_type || '' }); else if (contact) fbq('track', 'Contact'); } } catch (e) {}
+  try { if (name === 'generate_lead' && window.wcs && typeof wcs.cnv === 'function' && typeof wcs_do === 'function') { const n = {}; n.cnv = wcs.cnv('4', '1'); wcs_do(n); } } catch (e) {}
+}
+/* 광고 추적 코드 불러오기 (ID가 입력된 것만) */
+function setupTracking() {
+  if (IS_PREVIEW) return;
+  const T = C.tracking || {};
+  const ok = { ga4: /^G-[A-Z0-9]{4,20}$/, googleAds: /^AW-[0-9]{6,15}$/, metaPixel: /^[0-9]{10,20}$/, naverWa: /^s_[0-9a-zA-Z]{6,30}$/ };
+  const v = k => (ok[k].test(String(T[k] || '').trim()) ? String(T[k]).trim() : '');
+  const ga4 = v('ga4'), aw = v('googleAds'), px = v('metaPixel'), nv = v('naverWa');
+  const load = src => { const sc = document.createElement('script'); sc.async = true; sc.src = src; document.head.append(sc); return sc; };
+  if (ga4 || aw) {
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); if (ga4) gtag('config', ga4); if (aw) gtag('config', aw);
+    load('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4 || aw));
+  }
+  if (px) {
+    const f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+    if (!window._fbq) window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+    fbq('init', px); fbq('track', 'PageView');
+    load('https://connect.facebook.net/en_US/fbevents.js');
+  }
+  if (nv) {
+    window.wcs_add = window.wcs_add || {}; window.wcs_add.wa = nv;
+    load('https://wcs.naver.net/wcslog.js').onload = () => { try { if (window.wcs) { wcs.inflow(location.hostname); wcs_do({}); } } catch (e) {} };
+  }
+}
 
 /* ── 콘텐츠 바인딩 ── */
 function photo(src, label, tag, path) {
@@ -62,6 +96,9 @@ function bindSite() {
   }));
   const tel = String(s.phone || '').replace(/[^0-9+]/g, '');
   $$('[data-tel]').forEach(a => { if (tel.length >= 8) { a.href = 'tel:' + tel; a.hidden = false; const t = a.querySelector('[data-tel-text]'); if (t) t.textContent = s.phone; a.addEventListener('click', () => track('phone_click')); } else a.hidden = true; });
+  const bizv = Object.assign({}, s.business || {}, { phone: s.phone || '', brand: s.brand || '' });
+  $$('[data-biz]').forEach(el => { const v = String(bizv[el.dataset.biz] || '').trim(); el.textContent = v || '(등록 예정)'; });
+  $$('[data-copy]').forEach(el => { el.textContent = `© ${new Date().getFullYear()} ${(s.business && s.business.name) || s.brand || ''}. All rights reserved.`; });
   const b = C.banner || {}; const bn = $('#banner');
   if (bn && b.enabled && b.text) { bn.hidden = false; const u = safeUrl(b.link); bn.innerHTML = u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(b.text)}</a>` : esc(b.text); }
   const biz = s.business || {}; const fb = $('#bizinfo');
@@ -69,8 +106,8 @@ function bindSite() {
     const item = (k, v, html) => v ? `<span class="bi">${k ? `<span class="bk">${esc(k)} :</span> ` : ''}${html || esc(v)}</span>` : '';
     const tel = s.phone ? `<a href="tel:${esc(String(s.phone).replace(/[^0-9+]/g, ''))}">${esc(s.phone)}</a>` : '';
     const mail = biz.email ? `<a href="mailto:${esc(biz.email)}">${esc(biz.email)}</a>` : '';
-    const line1 = [item('', biz.name), item('대표자', biz.owner), item('', biz.address), item('사업자등록번호', biz.regNo)].filter(Boolean);
-    const line2 = [item('연락처', s.phone, tel), item('이메일', biz.email, mail), item('서비스 지역', s.region)].filter(Boolean);
+    const line1 = [item('', biz.name), item('대표자', biz.owner), item('', biz.address), item('사업자등록번호', biz.regNo), item('통신판매업 신고', biz.mailOrderNo)].filter(Boolean);
+    const line2 = [item('연락처', s.phone, tel), item('이메일', biz.email, mail), item('개인정보 보호책임자', biz.privacyOfficer), item('서비스 지역', s.region)].filter(Boolean);
     const sep = '<span class="bs" aria-hidden="true">|</span>';
     fb.innerHTML = (line1.length || line2.length) ? [line1, line2].filter(l => l.length).map(l => `<p>${l.join(sep)}</p>`).join('') : '<p>사업자 정보 등록 예정</p>';
   }
@@ -266,6 +303,7 @@ function start(content) {
   C = isObj(content) ? merge(DEFAULTS, content) : DEFAULTS;
   bindText(); bindLists(); bindSite();
   quoteApi = Quote(get(C, 'quote.' + (document.body.dataset.qkey || document.body.dataset.page)));
+  setupTracking();
   landing();
   motion();
   document.documentElement.classList.add('ready');

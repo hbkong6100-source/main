@@ -234,9 +234,13 @@ window.SITE_CONTENT = {
       image: 'assets/work/hero.jpg',
       images: [
         { image: 'assets/work/hero.jpg' },
+        { image: 'assets/work/hero_6.jpg' },
         { image: 'assets/work/hero_2.jpg' },
+        { image: 'assets/work/hero_9.jpg' },
         { image: 'assets/work/hero_3.jpg' },
+        { image: 'assets/work/hero_7.jpg' },
         { image: 'assets/work/hero_4.jpg' },
+        { image: 'assets/work/hero_8.jpg' },
         { image: 'assets/work/hero_5.jpg' }
       ]
     },

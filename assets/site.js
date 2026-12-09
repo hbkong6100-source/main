@@ -119,6 +119,7 @@ const STAT_ICONS = {
 };
 const R = {
   services(el, list) { el.innerHTML = list.map(x => `<a class="choice" href="${esc(x.href)}" data-rv>${photo(x.image, x.title + ' 대표 사진')}<div class="body"><div class="no">${esc(x.no)} — ${esc(x.en)}</div><h2>${esc(x.title)}</h2><p>${esc(x.desc)}</p></div><span class="go" aria-hidden="true">↗</span></a>`).join(''); },
+  details(el, list) { el.innerHTML = list.map(x => `<figure class="detail" data-rv>${photo(x.image, x.title + ' 작업 사진')}<figcaption><b>${esc(x.title)}</b><span>${esc(x.desc)}</span></figcaption></figure>`).join(''); },
   concerns(el, list) { el.innerHTML = list.map((x, i) => `<div class="concern" data-rv><div class="n">0${i + 1}</div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p></div>`).join(''); },
   types(el, list) {
     el.innerHTML = `<div class="tabs" role="tablist">${list.map((x, i) => `<button class="tab" role="tab" aria-selected="${i === 0}" data-i="${i}">${esc(x.title)}</button>`).join('')}</div><div class="tabpanel" role="tabpanel"></div>`;
@@ -129,7 +130,7 @@ const R = {
     show(0);
   },
   scope(el, list) { el.innerHTML = list.map(x => `<div class="scope-card" data-rv><h3>${esc(x.area)}<span>${x.items.length}개 항목</span></h3><ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join(''); },
-  gallery(el, list) { el.innerHTML = list.map(x => `<figure style="margin:0" data-rv><div class="ba">${photo(x.before, x.title + ' 작업 전', 'BEFORE')}${photo(x.after, x.title + ' 작업 후', 'AFTER')}</div><figcaption class="ba-cap">${esc(x.title)}<span>${x.before && x.after ? '실제 작업' : '사진 등록 예정'}</span></figcaption></figure>`).join(''); },
+  gallery(el, list) { el.innerHTML = list.map(x => `<figure style="margin:0" data-rv><div class="ba">${photo(x.before, x.title + ' 작업 전', 'BEFORE')}${photo(x.after, x.title + ' 작업 후', 'AFTER')}</div><figcaption class="ba-cap">${esc(x.title)}<span>${esc(x.desc || (x.before && x.after ? '실제 작업' : '사진 등록 예정'))}</span></figcaption></figure>`).join(''); },
   process(el, list) { el.innerHTML = list.map(x => `<div class="step" data-rv><i></i><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p></div>`).join(''); },
   extra(el, x) { el.innerHTML = `<div class="extra-box" data-rv><h3>${esc(x.addedTitle || '추가 요금이 생길 수 있는 경우')}</h3><ul>${x.added.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div><div class="extra-box" data-rv><h3>${esc(x.excludedTitle || '기본 작업에서 제외되는 범위')}</h3><ul>${x.excluded.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`; },
   meta(el, list) { el.innerHTML = list.map(x => `<div><b>${esc(x.k)}</b>${esc(x.v)}</div>`).join(''); },
@@ -138,7 +139,7 @@ const R = {
   principles(el, list) { el.innerHTML = list.map((x, i) => `<li data-rv><span class="pn">${i + 1}</span><div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p></div></li>`).join(''); },
   cases(el, list) {
     const cats = [...new Set(list.map(x => x.category).filter(Boolean))];
-    el.innerHTML = `${cats.length > 1 ? `<div class="chips" role="tablist"><button class="chip" aria-selected="true" data-cat="">전체</button>${cats.map(c => `<button class="chip" aria-selected="false" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}<div class="case-grid">${list.map(x => `<figure class="case" data-cat="${esc(x.category || '')}" data-rv><div class="ba">${photo(x.before, x.title + ' 작업 전', 'BEFORE')}${photo(x.after, x.title + ' 작업 후', 'AFTER')}</div><figcaption class="ba-cap">${esc(x.title)}<span>${x.before && x.after ? '실제 작업' : '사진 등록 예정'}</span></figcaption></figure>`).join('')}</div>`;
+    el.innerHTML = `${cats.length > 1 ? `<div class="chips" role="tablist"><button class="chip" aria-selected="true" data-cat="">전체</button>${cats.map(c => `<button class="chip" aria-selected="false" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}<div class="case-grid">${list.map(x => `<figure class="case" data-cat="${esc(x.category || '')}" data-rv><div class="ba">${photo(x.before, x.title + ' 작업 전', 'BEFORE')}${photo(x.after, x.title + ' 작업 후', 'AFTER')}</div><figcaption class="ba-cap">${esc(x.title)}<span>${esc(x.desc || (x.before && x.after ? '실제 작업' : '사진 등록 예정'))}</span></figcaption></figure>`).join('')}</div>`;
     $$('.chip', el).forEach(b => b.addEventListener('click', () => { $$('.chip', el).forEach(o => o.setAttribute('aria-selected', String(o === b))); $$('.case', el).forEach(f => { f.hidden = !!b.dataset.cat && f.dataset.cat !== b.dataset.cat; }); }));
   },
   services(el, list) { el.innerHTML = list.map(x => `<article class="svc" data-rv>${photo(x.image, x.title + ' 사진')}<div class="svc-b"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><div class="tags">${(x.tags || []).map(t => `<span>#${esc(t)}</span>`).join('')}</div>${/^[a-z]+\.html$/.test(x.link || '') ? `<a class="more" href="${esc(x.link)}">자세히 보기 →</a>` : `<a class="more" href="#" data-quote>견적 문의 →</a>`}</div></article>`).join(''); },

@@ -231,8 +231,22 @@ window.SITE_CONTENT = {
       title: '입주 전 청소,\n견적부터 정확하게.',
       lead: '1분 질문지로 공간 정보를 남겨주시면 작업 범위와 견적을 안내해 드립니다.',
       startLabel: '필요한 청소를 선택하세요',
-      image: ''
+      image: 'assets/work/hero.jpg'
     },
+    gallery: [
+      { title: '욕실 전체', desc: '물때·곰팡이 제거', before: 'assets/work/bath_b.jpg', after: 'assets/work/bath_a.jpg' },
+      { title: '변기 하부', desc: '바닥 접합부 곰팡이 제거', before: 'assets/work/toilet_b.jpg', after: 'assets/work/toilet_a.jpg' },
+      { title: '세면대 수전', desc: '물얼룩·석회 제거', before: 'assets/work/faucet_b.jpg', after: 'assets/work/faucet_a.jpg' },
+      { title: '샤워 헤드', desc: '물때 제거', before: 'assets/work/shower_b.jpg', after: 'assets/work/shower_a.jpg' },
+      { title: '욕실 선반', desc: '물때·얼룩 제거', before: 'assets/work/shelf_b.jpg', after: 'assets/work/shelf_a.jpg' },
+      { title: '냉장고 냉동실', desc: '서랍·선반 내부 세척', before: 'assets/work/freezer_b.jpg', after: 'assets/work/freezer_a.jpg' }
+    ],
+    details: [
+      { title: '걸레받이 분진', desc: '바닥 끝선에 쌓인 공사 분진까지 흡입합니다.', image: 'assets/work/d_baseboard.jpg' },
+      { title: '벽면 먼지', desc: '눈에 잘 띄지 않는 벽면 먼지도 닦아냅니다.', image: 'assets/work/d_wall.jpg' },
+      { title: '주방 후드 필터', desc: '기름때 낀 필터를 꺼내 따로 세척합니다.', image: 'assets/work/d_hood.jpg' },
+      { title: '스티커·찌든 오염', desc: '소재가 상하지 않게 전용 도구로 제거합니다.', image: 'assets/work/d_sticker.jpg' }
+    ],
     trust: [
       { title: '추가 비용 사전 고지', desc: '작업 전에 안내하며, 동의 없이 청구하지 않습니다' },
       { title: '완료 후 공동 검수', desc: '구역별 결과를 함께 확인한 뒤 마무리합니다' },
@@ -241,7 +255,8 @@ window.SITE_CONTENT = {
     price: { text: '', note: '정확한 금액은 평수와 오염도에 따라 달라집니다. 1분 견적으로 확인하세요.' },
     heads: {
       concerns: { title: '이런 상태라면\n전문 청소가 필요합니다.' },
-      work: { title: '실제 작업 전후' },
+      work: { title: '실제 작업 전후', lead: '같은 자리에서 찍은 실제 현장 사진입니다.' },
+      details: { title: '보이지 않는 곳까지,\n기준대로.', lead: '입주 후 생활하면서 눈에 띄는 곳부터 먼저 챙깁니다.' },
       process: { title: '접수부터 검수까지 4단계' },
       extra: { title: '추가 비용,\n사전에 안내합니다.' },
       faq: { title: '자주 묻는 질문' }

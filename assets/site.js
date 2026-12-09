@@ -297,6 +297,15 @@ function landing() {
   if (bar && hero) { const f = () => bar.classList.toggle('show', hero.getBoundingClientRect().bottom < 0 || innerWidth <= 760); f(); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); }
 }
 
+/* ── 방문수 집계: 같은 창에서는 페이지마다 한 번만 기록 (개인정보·기기 식별값 없음) ── */
+function recordVisit() {
+  if (IS_PREVIEW) return;
+  const page = document.body.dataset.page || ''; if (!page) return;
+  try { const k = 'banjjak_visit_' + page; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+  const ad = currentAd(); const isAd = Object.keys(ad).length > 0;
+  const source = ad.utm_source || (ad.n_media || ad.n_keyword || ad.NaPm ? 'naver' : ad.gclid ? 'google' : '');
+  try { fetch(CONFIG.supabaseUrl + '/rest/v1/rpc/record_page_visit', { method: 'POST', keepalive: true, headers: { apikey: CONFIG.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_page: page, p_is_ad: isAd, p_source: source }) }).catch(() => {}); } catch (e) {}
+}
 /* ── 시작: 게시된 내용 불러오기 (관리자 페이지에서 수정한 내용) ── */
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 function merge(def, over) { if (!isObj(def) || !isObj(over)) return over === undefined ? def : over; const o = Object.assign({}, def); Object.keys(over).forEach(k => { o[k] = merge(def[k], over[k]); }); return o; }
@@ -305,6 +314,7 @@ function start(content) {
   bindText(); bindLists(); bindSite();
   quoteApi = Quote(get(C, 'quote.' + (document.body.dataset.qkey || document.body.dataset.page)));
   setupTracking();
+  recordVisit();
   landing();
   motion();
   document.documentElement.classList.add('ready');

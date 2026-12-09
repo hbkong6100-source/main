@@ -297,6 +297,19 @@ function landing() {
   if (bar && hero) { const f = () => bar.classList.toggle('show', hero.getBoundingClientRect().bottom < 0 || innerWidth <= 760); f(); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); }
 }
 
+/* ── 첫 화면 작업 사진 슬라이드 (2장 이상일 때 4초마다 교체) ── */
+function heroSlides() {
+  const page = document.body.dataset.page || ''; const box = $('.lp-hero .photo'); if (!box) return;
+  const list = (get(C, page + '.hero.images') || []).map(x => x && typeof x === 'object' ? x.image : x)
+    .map(u => safeUrl(u) || (/^(assets|images)\//.test(u || '') ? u : '')).filter(Boolean);
+  if (list.length < 2) return;
+  box.classList.add('slides');
+  box.innerHTML = list.map((u, i) => `<img src="${esc(u)}" alt="작업 사진 ${i + 1}" ${i ? 'loading="lazy"' : ''} class="${i ? '' : 'on'}">`).join('')
+    + `<div class="dots" aria-hidden="true">${list.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
+  const imgs = $$('img', box), dots = $$('.dots i', box); let cur = 0;
+  const show = n => { [imgs[cur], dots[cur]].forEach(e => e.classList.toggle('on', false)); cur = n % imgs.length; [imgs[cur], dots[cur]].forEach(e => e.classList.toggle('on', true)); };
+  setInterval(() => { if (!document.hidden) show(cur + 1); }, 4000);
+}
 /* ── 방문수 집계: 같은 창에서는 페이지마다 한 번만 기록 (개인정보·기기 식별값 없음) ── */
 function recordVisit() {
   if (IS_PREVIEW) return;
@@ -316,6 +329,7 @@ function start(content) {
   setupTracking();
   recordVisit();
   landing();
+  heroSlides();
   motion();
   document.documentElement.classList.add('ready');
 }

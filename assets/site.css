@@ -403,3 +403,11 @@ p{text-wrap:pretty}
 .detail figcaption{padding:14px 2px 0;display:flex;flex-direction:column;gap:4px}
 .detail figcaption b{font-size:16px}.detail figcaption span{font-size:14px;color:var(--sub);line-height:1.5}
 @media (max-width:900px){.details{grid-template-columns:1fr 1fr;gap:22px 12px}.detail figcaption b{font-size:15px}.detail figcaption span{font-size:13px}}
+
+/* 랜딩 첫 화면 사진 슬라이드 */
+.photo.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 5.5s ease-out}
+.photo.slides img.on{opacity:1;transform:scale(1)}
+.photo.slides .dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;z-index:2}
+.photo.slides .dots i{width:7px;height:7px;border-radius:99px;background:#ffffff80;transition:all .4s}
+.photo.slides .dots i.on{width:20px;background:#fff}
+@media (prefers-reduced-motion:reduce){.photo.slides img{transition:none;transform:none}}

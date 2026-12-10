@@ -231,7 +231,18 @@ window.SITE_CONTENT = {
       title: '입주 전 청소,\n견적부터 정확하게.',
       lead: '1분 질문지로 공간 정보를 남겨주시면 작업 범위와 견적을 안내해 드립니다.',
       startLabel: '필요한 청소를 선택하세요',
-      image: 'assets/work/hero.jpg'
+      image: 'assets/work/hero.jpg',
+      images: [
+        { image: 'assets/work/hero.jpg' },
+        { image: 'assets/work/hero_6.jpg' },
+        { image: 'assets/work/hero_2.jpg' },
+        { image: 'assets/work/hero_9.jpg' },
+        { image: 'assets/work/hero_3.jpg' },
+        { image: 'assets/work/hero_7.jpg' },
+        { image: 'assets/work/hero_4.jpg' },
+        { image: 'assets/work/hero_8.jpg' },
+        { image: 'assets/work/hero_5.jpg' }
+      ]
     },
     gallery: [
       { title: '욕실 전체', desc: '물때·곰팡이 제거', before: 'assets/work/bath_b.jpg', after: 'assets/work/bath_a.jpg' },
